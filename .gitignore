@@ -7,3 +7,7 @@ target
 rustc-ice-*.txt
 
 /src/schema_comments.sql
+
+# Added by cargo
+
+/target
