@@ -41,7 +41,7 @@ fn show_main_menu(client: &mut Client) {
         let choice = input::read_text("Choose an option:");
         match choice.as_str() {
             "1" => salon::show_menu(client),
-            "2" => println!("Show menu here"), //treatments::show_menu(client)
+            "2" => treatments::show_menu(client),
             "3" => println!("Show menu here"), //staff::show_menu(client),
             "4" => println!("Show menu here"), //appointments::show_menu(client),
             "5" => println!("Show menu here"), //analysis::show_menu(client),

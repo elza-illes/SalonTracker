@@ -7,7 +7,7 @@ pub fn show_menu(_client: &mut Client) {
         println!("--- Treatments ---");
         println!("1. Add treatment");
         println!("2. Retire");
-        println!("Search treatments");
+        println!("3. Search treatments");
         println!("0. Back");
 
         let choice = read_text("Choose an option:");
