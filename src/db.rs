@@ -13,8 +13,10 @@ pub fn connect() -> Result<Client, Error> {
 pub fn initialize_db(client: &mut Client) -> Result<(), Error> {
     if is_db_empty(client)? {
         println!("Empty database found, setting it up...");
-        client.batch_execute(SCHEMA_SQL)?;
-        client.batch_execute(SEED_SQL)?;
+        let mut transaction = client.transaction()?;
+        transaction.batch_execute(SCHEMA_SQL)?;
+        transaction.batch_execute(SEED_SQL)?;
+        transaction.commit()?;
     }
     Ok(())
 }
