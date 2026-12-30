@@ -64,7 +64,11 @@ _TODO: add rules that are handled by the application (booking overlaps, future-o
 
 ### Integrity
 
-_TODO: the parts where the application takes responsibility (transactions for closing a salon, deactivating staff, booking)._
+- **Deactivate staff** (`staff.rs`): one transaction cancels the person's future appointments, removes their manager role (the DB then unassigns their direct reports), and deactivates them. Either all steps happen or none.
+- **Set working hours** (`staff.rs`): one transaction deletes the old hours of that weekday and inserts the new ones, so a half-saved schedule can't happen.
+- **Assign manager, promote, assign skill** (`staff.rs`): the application only runs the SQL. The rules (same salon, no cycles, one senior manager, only active treatments) are checked by the database.
+
+_TODO: closing a salon, booking and canceling appointments._
 
 ### Analysis reports
 
